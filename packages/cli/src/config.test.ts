@@ -38,6 +38,8 @@ describe("configExists / readConfig", () => {
     expect(config.trackedRoutes).toEqual(["/"]);
     expect(config.params).toEqual(createDefaultConfig().params);
     expect(config.discoveredRoutes).toEqual([]);
+    // Configs written before `ignoredRoutes` existed still load.
+    expect(config.ignoredRoutes).toEqual([]);
   });
 });
 

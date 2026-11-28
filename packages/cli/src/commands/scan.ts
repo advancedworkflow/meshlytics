@@ -36,12 +36,13 @@ export async function scanCommand(cwd: string, args: string[]): Promise<void> {
     config.discoveredRoutes = model.routes;
     if (trackAll) {
       config.trackedRoutes = model.routes.map((r) => r.path);
+      config.ignoredRoutes = [];
     }
     writeConfig(cwd, config);
     log();
     ok(`Saved ${model.routes.length} route(s) to meshlytics.config.json`);
     if (!trackAll) {
-      log(dim("Edit `trackedRoutes` in meshlytics.config.json to choose what to track,"));
+      log(dim("Put each route in `trackedRoutes` or `ignoredRoutes` in meshlytics.config.json,"));
       log(dim("or re-run `meshlytics scan --all` to track every route."));
     }
   } else {

@@ -19,12 +19,15 @@ export async function inspectCommand(cwd: string): Promise<void> {
   }
 
   const tracked = new Set(config.trackedRoutes);
+  const ignored = new Set(config.ignoredRoutes);
 
   log();
   log(dim("Routes:\n"));
   for (const route of config.discoveredRoutes) {
-    const mark = tracked.has(route.path) ? "\x1b[32m◉\x1b[0m" : "\x1b[2m○\x1b[0m";
-    log(`  ${mark} ${route.path}`);
+    const isTracked = tracked.has(route.path);
+    const isIgnored = ignored.has(route.path);
+    const mark = isTracked ? "\x1b[32m◉\x1b[0m" : isIgnored ? "\x1b[2m○\x1b[0m" : "\x1b[33m?\x1b[0m";
+    log(`  ${mark} ${route.path}${isTracked || isIgnored ? "" : dim("  undecided")}`);
   }
 
   log();
@@ -34,6 +37,6 @@ export async function inspectCommand(cwd: string): Promise<void> {
   }
 
   log();
-  log(dim(`${tracked.size}/${config.discoveredRoutes.length} route(s) selected for tracking.`));
+  log(dim(`${tracked.size}/${config.discoveredRoutes.length} route(s) tracked, ${ignored.size} ignored.`));
   log(dim("Edit meshlytics.config.json to change the selection, then run `meshlytics instrument`."));
 }
