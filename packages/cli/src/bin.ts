@@ -5,6 +5,7 @@ import { inspectCommand } from "./commands/inspect.js";
 import { instrumentCommand } from "./commands/instrument.js";
 import { generateCommand } from "./commands/generate.js";
 import { doctorCommand } from "./commands/doctor.js";
+import { checkCommand } from "./commands/check.js";
 import { brand, dim, log } from "./ui.js";
 
 const USAGE = `
@@ -19,6 +20,7 @@ ${dim("Commands:")}
   inspect      Show which routes and parameters are currently tracked
   instrument   Build the instrumentation plan and generate the SDK bootstrap
   generate     Regenerate the SDK bootstrap from an existing plan
+  check        Fail if the tracking plan drifted from the code (for CI)
   doctor       Check that your project is set up correctly
 
 ${dim("Flags:")}
@@ -40,6 +42,8 @@ async function main(): Promise<void> {
       return instrumentCommand(cwd, args);
     case "generate":
       return generateCommand(cwd);
+    case "check":
+      return checkCommand(cwd);
     case "doctor":
       return doctorCommand(cwd);
     default:

@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { buildApplicationModel, buildInstrumentationPlan, generateInstrumentationModule } from "@meshlytics/engine";
-import { configExists, outputPath, planPath, readConfig } from "../config.js";
+import { configExists, outputPath, planPath, readConfig, writeConfig } from "../config.js";
 import { brand, dim, fail, heading, log, ok } from "../ui.js";
 
 export async function instrumentCommand(cwd: string, args: string[]): Promise<void> {
@@ -14,9 +14,8 @@ export async function instrumentCommand(cwd: string, args: string[]): Promise<vo
 
   const config = readConfig(cwd);
   const trackAll = args.includes("--all");
-  const selectedPaths = trackAll
-    ? config.discoveredRoutes.map((r) => r.path)
-    : config.trackedRoutes;
+  const model = await buildApplicationModel(cwd);
+  const selectedPaths = trackAll ? model.routes.map((r) => r.path) : config.trackedRoutes;
 
   if (selectedPaths.length === 0) {
     fail("No routes selected for tracking.");
@@ -24,7 +23,15 @@ export async function instrumentCommand(cwd: string, args: string[]): Promise<vo
     return;
   }
 
-  const model = await buildApplicationModel(cwd);
+  // The config stays the source of truth: `--all` records its choice
+  // there, so `meshlytics check` agrees with what was generated.
+  if (trackAll) {
+    config.trackedRoutes = selectedPaths;
+    config.ignoredRoutes = [];
+    config.discoveredRoutes = model.routes;
+    writeConfig(cwd, config);
+  }
+
   const plan = buildInstrumentationPlan(model, selectedPaths, config.params);
 
   writeFileSync(planPath(cwd), JSON.stringify(plan, null, 2) + "\n", "utf8");
