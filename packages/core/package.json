@@ -1,6 +1,6 @@
 {
   "name": "@meshlytics/core",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Zero-dependency shared types and primitives used across the Meshlytics runtime.",
   "keywords": [
     "analytics",

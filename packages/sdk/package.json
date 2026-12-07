@@ -1,6 +1,6 @@
 {
   "name": "@meshlytics/sdk",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Lightweight runtime client that emits Meshlytics events to any analytics backend.",
   "keywords": [
     "analytics",

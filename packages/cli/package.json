@@ -1,6 +1,6 @@
 {
   "name": "meshlytics",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Analytics instrumentation for modern web applications. CLI + runtime entry point.",
   "keywords": [
     "analytics",

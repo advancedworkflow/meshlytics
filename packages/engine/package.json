@@ -1,6 +1,6 @@
 {
   "name": "@meshlytics/engine",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Route discovery and instrumentation plan generation for Meshlytics.",
   "keywords": [
     "analytics",

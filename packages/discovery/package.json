@@ -1,6 +1,6 @@
 {
   "name": "@meshlytics/discovery",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Framework and route discovery for Meshlytics.",
   "keywords": [
     "analytics",

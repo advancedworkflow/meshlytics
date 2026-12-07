@@ -1,6 +1,6 @@
 {
   "name": "@meshlytics/schema",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Event and instrumentation plan schemas for Meshlytics.",
   "keywords": [
     "analytics",

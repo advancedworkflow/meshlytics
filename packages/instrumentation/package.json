@@ -1,6 +1,6 @@
 {
   "name": "@meshlytics/instrumentation",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Generates SDK bootstrap code from a Meshlytics instrumentation plan.",
   "keywords": [
     "analytics",
