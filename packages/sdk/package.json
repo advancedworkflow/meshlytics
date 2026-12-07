@@ -2,7 +2,24 @@
   "name": "@meshlytics/sdk",
   "version": "0.0.1",
   "description": "Lightweight runtime client that emits Meshlytics events to any analytics backend.",
+  "keywords": [
+    "analytics",
+    "instrumentation",
+    "tracking",
+    "meshlytics",
+    "browser",
+    "events"
+  ],
   "license": "MIT",
+  "homepage": "https://github.com/advancedworkflow/meshlytics/tree/main/packages/sdk#readme",
+  "bugs": {
+    "url": "https://github.com/advancedworkflow/meshlytics/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/advancedworkflow/meshlytics.git",
+    "directory": "packages/sdk"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -12,8 +29,16 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",

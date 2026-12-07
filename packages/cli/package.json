@@ -2,7 +2,26 @@
   "name": "meshlytics",
   "version": "0.0.1",
   "description": "Analytics instrumentation for modern web applications. CLI + runtime entry point.",
+  "keywords": [
+    "analytics",
+    "instrumentation",
+    "tracking",
+    "meshlytics",
+    "cli",
+    "nextjs",
+    "react",
+    "react-router"
+  ],
   "license": "MIT",
+  "homepage": "https://github.com/advancedworkflow/meshlytics/tree/main/packages/cli#readme",
+  "bugs": {
+    "url": "https://github.com/advancedworkflow/meshlytics/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/advancedworkflow/meshlytics.git",
+    "directory": "packages/cli"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -15,7 +34,15 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
