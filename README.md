@@ -119,6 +119,13 @@ export const meshlytics = createClient({
 });
 ```
 
+To send events to the hosted Meshlytics dashboard instead, pass the
+project key it gives you; events are then batched to its ingestion API:
+
+```ts
+createClient({ plan: meshlyticsPlan, projectKey: "mk_test_..." });
+```
+
 ### Visitor identity and consent
 
 By default nothing is stored on the visitor's device: ids last for

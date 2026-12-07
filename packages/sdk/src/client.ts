@@ -1,4 +1,5 @@
 import { BUILTIN_EVENTS, generateEventId, type MeshEvent } from "@meshlytics/core";
+import { createCloudTransport } from "./cloud.js";
 import { createIdentity } from "./identity.js";
 import { createRouteMatcher, normalizePathname } from "./match.js";
 import { createFetchTransport, noopTransport } from "./transport.js";
@@ -7,7 +8,11 @@ import type { MeshlyticsClient, MeshlyticsClientOptions, PageOptions } from "./t
 export function createClient(options: MeshlyticsClientOptions = {}): MeshlyticsClient {
   const transport =
     options.transport ??
-    (options.endpoint ? createFetchTransport(options.endpoint) : noopTransport);
+    (options.projectKey
+      ? createCloudTransport({ projectKey: options.projectKey, host: options.host })
+      : options.endpoint
+        ? createFetchTransport(options.endpoint)
+        : noopTransport);
 
   const identity = createIdentity({
     storage: options.storage,
