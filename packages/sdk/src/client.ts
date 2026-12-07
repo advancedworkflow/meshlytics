@@ -1,4 +1,5 @@
-import { BUILTIN_EVENTS, type MeshEvent } from "@meshlytics/core";
+import { BUILTIN_EVENTS, generateEventId, type MeshEvent } from "@meshlytics/core";
+import { createCloudTransport } from "./cloud.js";
 import { createIdentity } from "./identity.js";
 import { createRouteMatcher, normalizePathname } from "./match.js";
 import { createFetchTransport, noopTransport } from "./transport.js";
@@ -7,7 +8,11 @@ import type { MeshlyticsClient, MeshlyticsClientOptions, PageOptions } from "./t
 export function createClient(options: MeshlyticsClientOptions = {}): MeshlyticsClient {
   const transport =
     options.transport ??
-    (options.endpoint ? createFetchTransport(options.endpoint) : noopTransport);
+    (options.projectKey
+      ? createCloudTransport({ projectKey: options.projectKey, host: options.host })
+      : options.endpoint
+        ? createFetchTransport(options.endpoint)
+        : noopTransport);
 
   const identity = createIdentity({
     storage: options.storage,
@@ -15,11 +20,12 @@ export function createClient(options: MeshlyticsClientOptions = {}): MeshlyticsC
   });
   const matchRoute = options.plan ? createRouteMatcher(options.plan.routes, options.plan.excludedRoutes) : undefined;
 
-  type EventBody = Omit<MeshEvent, "sessionId" | "anonymousId" | "userId">;
+  type EventBody = Omit<MeshEvent, "id" | "sessionId" | "anonymousId" | "userId">;
 
   /** Stamps identity at send time, so a session that expired between two events rolls over. */
   function emit(body: EventBody): void {
     const event: MeshEvent = {
+      id: generateEventId(),
       ...body,
       sessionId: identity.sessionId(),
       anonymousId: identity.anonymousId(),

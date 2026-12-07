@@ -2,7 +2,22 @@
   "name": "@meshlytics/instrumentation",
   "version": "0.0.1",
   "description": "Generates SDK bootstrap code from a Meshlytics instrumentation plan.",
+  "keywords": [
+    "analytics",
+    "instrumentation",
+    "tracking",
+    "meshlytics"
+  ],
   "license": "MIT",
+  "homepage": "https://github.com/advancedworkflow/meshlytics/tree/main/packages/instrumentation#readme",
+  "bugs": {
+    "url": "https://github.com/advancedworkflow/meshlytics/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/advancedworkflow/meshlytics.git",
+    "directory": "packages/instrumentation"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -12,7 +27,15 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",

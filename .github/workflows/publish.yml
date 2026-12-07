@@ -31,3 +31,5 @@ jobs:
       - run: pnpm changeset publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Signs each tarball with a link to this workflow run (needs id-token: write).
+          NPM_CONFIG_PROVENANCE: "true"

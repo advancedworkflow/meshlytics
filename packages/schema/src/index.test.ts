@@ -9,6 +9,7 @@ import {
 describe("parseMeshEvent", () => {
   it("accepts a minimal page_view event", () => {
     const event = parseMeshEvent({
+      id: "6f1c2a4e-8b0d-4e7a-9c55-1d2e3f4a5b6c",
       name: "page_view",
       timestamp: "2026-09-06T12:00:00.000Z",
     });
@@ -17,6 +18,7 @@ describe("parseMeshEvent", () => {
 
   it("accepts a fully populated custom event", () => {
     const event = parseMeshEvent({
+      id: "6f1c2a4e-8b0d-4e7a-9c55-1d2e3f4a5b6c",
       name: "checkout_started",
       timestamp: "2026-09-06T12:00:00.000Z",
       route: "/checkout",
@@ -32,16 +34,23 @@ describe("parseMeshEvent", () => {
   });
 
   it("rejects an event missing a required field", () => {
-    expect(() => parseMeshEvent({ timestamp: "2026-09-06T12:00:00.000Z" })).toThrow();
+    expect(() => parseMeshEvent({ id: "6f1c2a4e-8b0d-4e7a-9c55-1d2e3f4a5b6c", timestamp: "2026-09-06T12:00:00.000Z" })).toThrow();
+  });
+
+  it("rejects an event without an id, or with a non-UUID id", () => {
+    expect(() => parseMeshEvent({ name: "page_view", timestamp: "2026-09-06T12:00:00.000Z" })).toThrow();
+    expect(() =>
+      parseMeshEvent({ id: "evt_1", name: "page_view", timestamp: "2026-09-06T12:00:00.000Z" }),
+    ).toThrow();
   });
 
   it("rejects a non-ISO timestamp", () => {
-    expect(() => parseMeshEvent({ name: "page_view", timestamp: "not-a-date" })).toThrow();
+    expect(() => parseMeshEvent({ id: "6f1c2a4e-8b0d-4e7a-9c55-1d2e3f4a5b6c", name: "page_view", timestamp: "not-a-date" })).toThrow();
   });
 
   it("defaults are not applied to an unparsed object", () => {
     // MeshEventSchema has no defaults; every optional field is simply absent unless provided.
-    const event = MeshEventSchema.parse({ name: "page_view", timestamp: "2026-09-06T12:00:00.000Z" });
+    const event = MeshEventSchema.parse({ id: "6f1c2a4e-8b0d-4e7a-9c55-1d2e3f4a5b6c", name: "page_view", timestamp: "2026-09-06T12:00:00.000Z" });
     expect(event.route).toBeUndefined();
   });
 });

@@ -35,3 +35,7 @@ only fires on browser back/forward — it misses programmatic
 `navigate()` calls, which is how most react-router apps change routes.
 This adapter reads `useLocation()` instead, so it fires on every route
 change regardless of how it was triggered.
+
+## License
+
+MIT

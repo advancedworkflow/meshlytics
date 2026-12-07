@@ -17,6 +17,8 @@ export interface UtmParams {
 }
 
 export interface MeshEvent {
+  /** UUID v4 set by the SDK; lets a backend drop the duplicate of a retried event. */
+  id: string;
   name: string;
   timestamp: string;
   route?: string;

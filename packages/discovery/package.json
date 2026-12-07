@@ -2,7 +2,22 @@
   "name": "@meshlytics/discovery",
   "version": "0.0.1",
   "description": "Framework and route discovery for Meshlytics.",
+  "keywords": [
+    "analytics",
+    "instrumentation",
+    "tracking",
+    "meshlytics"
+  ],
   "license": "MIT",
+  "homepage": "https://github.com/advancedworkflow/meshlytics/tree/main/packages/discovery#readme",
+  "bugs": {
+    "url": "https://github.com/advancedworkflow/meshlytics/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/advancedworkflow/meshlytics.git",
+    "directory": "packages/discovery"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -12,7 +27,15 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
