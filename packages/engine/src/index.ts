@@ -6,3 +6,5 @@ export type { AnalyzedRoute } from "./analyzer/index.js";
 export { buildApplicationModel } from "./model/index.js";
 export { buildInstrumentationPlan } from "./planner/index.js";
 export { generateInstrumentationModule } from "./generator/index.js";
+export { checkProject } from "./checker/index.js";
+export type { CheckInput, CheckIssue, CheckIssueCode, CheckResult } from "./checker/index.js";

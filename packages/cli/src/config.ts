@@ -10,6 +10,12 @@ export interface MeshlyticsConfig {
   version: 1;
   /** Route paths the developer has opted into tracking. Edit this by hand, or re-run `scan --all`. */
   trackedRoutes: string[];
+  /**
+   * Route paths deliberately left untracked. `meshlytics check` fails on
+   * any discovered route that is in neither list, so a new page can't
+   * ship without someone deciding whether it's tracked.
+   */
+  ignoredRoutes: string[];
   params: RouteParamConfig;
   /** Cached result of the last `meshlytics scan`, used by `inspect` and `instrument`. */
   discoveredRoutes: Route[];
@@ -18,6 +24,7 @@ export interface MeshlyticsConfig {
 const DEFAULT_CONFIG: MeshlyticsConfig = {
   version: 1,
   trackedRoutes: [],
+  ignoredRoutes: [],
   params: {
     routeParams: true,
     queryParams: false,

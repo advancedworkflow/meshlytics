@@ -66,12 +66,18 @@ Scan your application:
 npx meshlytics scan
 ```
 
-Choose what to track by editing `meshlytics.config.json` (or pass
-`--all` to track every discovered route), then generate the
-instrumentation:
+Decide, for every route, whether it is tracked or ignored by editing
+`meshlytics.config.json` (or pass `--all` to track every discovered
+route), then generate the instrumentation:
 
 ```
 npx meshlytics instrument
+```
+
+Keep the plan in sync with the code by running the check in CI:
+
+```
+npx meshlytics check
 ```
 
 ## Example
@@ -94,6 +100,7 @@ how:
 ```json
 {
   "trackedRoutes": ["/", "/pricing", "/dashboard", "/checkout"],
+  "ignoredRoutes": ["/login", "/dashboard/projects", "/dashboard/projects/[id]"],
   "params": {
     "routeParams": true,
     "queryParams": false,
@@ -143,6 +150,33 @@ meshlytics.setStorage("memory");       // consent withdrawn: wipes what was stor
 Sessions roll over after 30 minutes of inactivity (`sessionTimeoutMs`).
 `identify(userId)` attaches the user to every later event until
 `reset()`, which you should call on logout.
+
+## Catching tracking drift in CI
+
+Analytics usually breaks silently: a page ships without tracking, a
+tracked page is renamed, or someone forgets to regenerate the plan, and
+nobody notices until the numbers look wrong weeks later.
+
+`meshlytics check` fails (exit code 1) when the tracking plan no
+longer matches the code:
+
+| Problem | Example |
+| --- | --- |
+| A route is neither tracked nor ignored | a PR adds `/checkout/confirm` |
+| The config lists a route that no longer exists | a PR deletes or renames `/pricing` |
+| A route is both tracked and ignored | conflicting edit of the config |
+| The generated file is missing or out of date | config changed, `meshlytics instrument` not re-run, or the file was edited by hand |
+
+It always runs a fresh discovery, so it never trusts the cached scan.
+Commit `meshlytics.config.json` and `meshlytics.instrumentation.ts`,
+then add a step to your workflow:
+
+```yaml
+- run: npx meshlytics check
+```
+
+On GitHub Actions, each problem is also reported as an annotation on
+the page file or config line involved, directly in the pull request.
 
 ## Architecture
 
