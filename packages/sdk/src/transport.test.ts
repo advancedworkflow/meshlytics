@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createFetchTransport, noopTransport } from "./transport.js";
 import type { MeshEvent } from "@meshlytics/core";
 
-const event: MeshEvent = { name: "page_view", timestamp: "2026-09-06T12:00:00.000Z", route: "/" };
+const event: MeshEvent = { id: "6f1c2a4e-8b0d-4e7a-9c55-1d2e3f4a5b6c", name: "page_view", timestamp: "2026-09-06T12:00:00.000Z", route: "/" };
 
 describe("createFetchTransport", () => {
   afterEach(() => {

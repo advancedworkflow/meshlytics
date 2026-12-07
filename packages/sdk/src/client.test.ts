@@ -28,7 +28,22 @@ describe("createClient().track", () => {
     expect(event.properties).toEqual({ plan: "pro" });
     expect(event.sessionId).toMatch(/^ses_/);
     expect(event.anonymousId).toMatch(/^anon_/);
+    expect(event.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
     expect(() => new Date(event.timestamp).toISOString()).not.toThrow();
+  });
+});
+
+describe("createClient() event ids", () => {
+  it("gives every event its own id, so a retried send can be deduplicated", () => {
+    const transport = vi.fn();
+    const client = createClient({ transport });
+
+    client.track("a");
+    client.track("a");
+    client.page({ route: "/" });
+
+    const ids = transport.mock.calls.map((call) => call[0].id);
+    expect(new Set(ids).size).toBe(3);
   });
 });
 
